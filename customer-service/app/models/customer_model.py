@@ -1,10 +1,11 @@
-from sqlalchemy import Column, Integer, String, Float, DateTime
+from sqlalchemy import Column, Integer, String, Float, DateTime, Boolean
 from sqlalchemy.sql import func
 from app.database import Base
 
+
 class Customer(Base):
     __tablename__ = "customers"
-    
+
     id = Column(Integer, primary_key=True, index=True)
     first_name = Column(String(100), nullable=False)
     last_name = Column(String(100), nullable=False)
@@ -19,6 +20,16 @@ class Customer(Base):
 
     updated_at = Column(
         DateTime(timezone=True),
-        server_default=func.now(),   # ✅ ADD THIS
-        onupdate=func.now()
+        server_default=func.now(),  # ✅ ADD THIS
+        onupdate=func.now(),
     )
+
+    # //authentication feilds:
+    # NEW
+    password_hash = Column(String(255), nullable=False)
+
+    # NEW
+    role = Column(String(50), nullable=False, default="customer")
+
+    # NEW
+    is_active = Column(Boolean, nullable=False, default=True)

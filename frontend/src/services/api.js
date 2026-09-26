@@ -101,6 +101,20 @@ export const customerAPI = {
       method: "DELETE",
     }),
 };
+// Authentication API calls
+export const authAPI = {
+  register: (registerData) =>
+    apiRequest(`${API_BASE_URLS.CUSTOMERS}/auth/register`, {
+      method: "POST",
+      body: JSON.stringify(registerData),
+    }),
+
+  login: (loginData) =>
+    apiRequest(`${API_BASE_URLS.CUSTOMERS}/auth/login`, {
+      method: "POST",
+      body: JSON.stringify(loginData),
+    }),
+};
 
 // Payment Service API calls
 export const paymentAPI = {
@@ -199,6 +213,7 @@ export default {
   orderAPI,
   inventoryAPI,
   customerAPI,
+  authAPI,
   paymentAPI,
   notificationAPI,
   shippingAPI,

@@ -7,7 +7,9 @@
 # docker compose -f docker-compose.yml -f docker-compose.dev.yml up     #  do not build
 #
 # # docker compose --env-file .env.development -f docker-compose.yml -f docker-compose.dev.yml up ai-service                   ====starting container:
+#  docker compose --env-file .env.development -f docker-compose.yml -f docker-compose.dev.yml up ai-service  order-service mysql frontend customer-service
 
+# docker build --no-cache -f .\customer-service\Dockerfile -t manishhd01/customer-service:dev .      #----- if want to update same image name when creating a rebuild (instead of creating a brand new image with different name)
 # =========================================================
 
 services:
@@ -74,6 +76,8 @@ services:
 
     ports:
       - "8002:8000"
+    env_file:
+      - .env.development
 
     volumes:
       - ./customer-service:/app
@@ -148,7 +152,7 @@ services:
   # =========================================================
 
   frontend:
-    image: manishhd01/frontend:dev
+    image: manishhd01/frontend:latest
 
     build:
       context: ./frontend
