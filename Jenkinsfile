@@ -110,6 +110,8 @@ pipeline {
                 sh 'docker push manishhd01/notification-service:latest'
                 sh 'docker push manishhd01/shipping-service:latest'
                 sh 'docker push manishhd01/frontend:latest'
+                // NEW: Push AI service image
+                sh 'docker push manishhd01/ai-service:latest'
             }
         }
 
