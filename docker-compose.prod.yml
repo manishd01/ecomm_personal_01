@@ -93,14 +93,37 @@ services:
       - "8005:8000"
 
   # =========================================================
+  # AI SERVICE
+  # =========================================================
+  ai-service:
+    image: manishhd01/ai-service:latest
+    ports:
+      - "8007:8000"
+
+  # =========================================================
   # FRONTEND
   # =========================================================
 
   frontend:
     image: manishhd01/frontend:latest
 
+    build:
+      context: ./frontend
+      target: production
+      args:
+        REACT_APP_API_HOST: ${REACT_APP_API_HOST}
+        REACT_APP_ENV: ${REACT_APP_ENV}
+
     ports:
-      - "80:80"
+      - "3000:80"
+
+    # volumes:
+    #   - ./frontend:/app
+    #   - /app/node_modules
+
+    # environment:
+    #   CHOKIDAR_USEPOLLING: "true"
+    #   WATCHPACK_POLLING: "true"
 
   # =========================================================
   # LOKI

@@ -1,0 +1,852 @@
+{
+  "ea005f8ae487eb71dda498239d88c50f83d7ede86177cca2cf224bb9edfb94f9": {
+    "retrieved_sources": [
+      "return_policy.md",
+      "refund_policy.md",
+      "return_policy.md"
+    ],
+    "generated_answer": "Customers can request a return within 7 days of delivery for eligible products, provided the products are unused and returned in their original packaging with all accessories, manuals, and included items. However, products explicitly marked as non-returnable are not eligible. \n\nIf the provided knowledge does not specifically address whether \"not liking\" a product makes it eligible, please note that the system verifies whether the product is eligible for return, whether the return window is still active, and whether the order has been delivered when a return is initiated.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 0.5,
+    "relevancy": 0.8,
+    "retrieval_time": 31.205609404016286,
+    "generation_time": 32.557338623009855,
+    "evaluation_time": 34.14745085197501
+  },
+  "138fd5fcddf386c4259a2dd748ec2fbf3b4fb7de818fbe53d1b7b6d8156dae6a": {
+    "retrieved_sources": [
+      "return_policy.md",
+      "return_policy.md",
+      "shipping_policy.md"
+    ],
+    "generated_answer": "You have 7 days from the delivery date to request a return.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 0.0,
+    "relevancy": 1.0,
+    "retrieval_time": 29.999497144977795,
+    "generation_time": 22.635824778000824,
+    "evaluation_time": 28.59385495999595
+  },
+  "adcf7f70d065f4ddb4bed8d1b26f30539f71cf92de7f452fd747acaa3ebe4b27": {
+    "retrieved_sources": [
+      "return_policy.md",
+      "return_policy.md",
+      "shipping_policy.md"
+    ],
+    "generated_answer": "No, you cannot return an item after 45 days. The standard return window is 7 days from the delivery date.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "relevancy": 1.0,
+    "retrieval_time": 9.135168748005526,
+    "generation_time": 9.781143719010288,
+    "evaluation_time": 37.23790971800918
+  },
+  "d7af41f18f5c7f0021f2141546fbce9dbe1331c9660f0128097be6c42e94d8a1": {
+    "retrieved_sources": [
+      "return_policy.md",
+      "refund_policy.md",
+      "return_policy.md"
+    ],
+    "generated_answer": "Based on the company knowledge, to qualify for a return, products must be unused and returned in their original packaging with all accessories, manuals, and included items. Additionally, they must be eligible products (not falling under non-returnable categories such as personalized products, products damaged by the customer, products without original packaging, certain hygiene-sensitive products, or products explicitly marked as non-returnable).",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "relevancy": 1.0,
+    "retrieval_time": 6.582698492013151,
+    "generation_time": 14.019253462989582,
+    "evaluation_time": 7.844802267005434
+  },
+  "a90db81c2ee1f5ab941307919b61d31845e5f2aa7d600a45d6e3a71e2474ac05": {
+    "retrieved_sources": [
+      "return_policy.md",
+      "return_policy.md",
+      "shipping_policy.md"
+    ],
+    "generated_answer": "Yes, you can request a return within 7 days of delivery for eligible products. To be eligible for return, products must be unused and returned in their original packaging with all accessories, manuals, and included items. \n\nPlease note that certain products are not eligible for return, such as personalized products, products damaged by the customer, products without the original packaging, certain hygiene-sensitive products, and products explicitly marked as non-returnable. \n\nYou can initiate a return from your order details page.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 0.8,
+    "relevancy": 1.0,
+    "retrieval_time": 40.33340070198756,
+    "generation_time": 2.0956037510186434,
+    "evaluation_time": 32.12933360898751
+  },
+  "f866b23b7ce907ddadedc68d42b244d7dd9eb66fcfb2a4e8c6ce2269fab8f7d5": {
+    "retrieved_sources": [
+      "return_policy.md",
+      "return_policy.md",
+      "refund_policy.md"
+    ],
+    "generated_answer": "No, products must be unused and returned in their original packaging with all accessories, manuals, and included items to be eligible for return.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "relevancy": 1.0,
+    "retrieval_time": 3.0849454440176487,
+    "generation_time": 56.99422770901583,
+    "evaluation_time": 24.97309573998791
+  },
+  "7a3e7e3d0213eb69be2d6be76bc33787db68485e97e382fb82b4a119d99cbb9e": {
+    "retrieved_sources": [
+      "return_policy.md",
+      "return_policy.md",
+      "shipping_policy.md"
+    ],
+    "generated_answer": "The standard return window is 7 days from the delivery date.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 0.0,
+    "relevancy": 1.0,
+    "retrieval_time": 14.154007666016696,
+    "generation_time": 16.32787850499153,
+    "evaluation_time": 7.192432437004754
+  },
+  "bf51ad0b7213ffdb89c61e6f2ea21e2f366c3159adbd2b8f5ce43be9a13714af": {
+    "retrieved_sources": [
+      "return_policy.md",
+      "return_policy.md",
+      "refund_policy.md"
+    ],
+    "generated_answer": "Based on the company knowledge, products must meet specific conditions to be eligible for return. Specifically, products must be unused and returned in their original packaging with all accessories, manuals, and included items. Additionally, certain products are generally not eligible for return, such as personalized products, products damaged by the customer, products without the original packaging, certain hygiene-sensitive products, and products explicitly marked as non-returnable. \n\nI do not have enough information to state whether a return can be made if these conditions are not met, other than the stated requirements for return eligibility.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 0.5,
+    "relevancy": 0.6,
+    "retrieval_time": 5.576895928999875,
+    "generation_time": 2.1386580580146983,
+    "evaluation_time": 10.680751798005076
+  },
+  "ec3c973c90200676aeb825d70a83f8008a9f51e275c652e91c77abb3220b91e3": {
+    "retrieved_sources": [
+      "return_policy.md",
+      "return_policy.md",
+      "refund_policy.md"
+    ],
+    "generated_answer": "Based on the company knowledge, the standard return window is 7 days from the delivery date, and I do not have enough information to confirm if a return is possible after a 30-day period.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 0.5,
+    "relevancy": 0.8,
+    "retrieval_time": 12.878049694001675,
+    "generation_time": 12.853523883997696,
+    "evaluation_time": 9.535949817014625
+  },
+  "82b71f6817a583fcbd48f295c9df6ed5d669390ea8eb0c0c4fd91ee1b711b603": {
+    "retrieved_sources": [
+      "payment_faq.md",
+      "return_policy.md",
+      "return_policy.md"
+    ],
+    "generated_answer": "Based on the provided company knowledge, the system verifies the following before approving a return, which you should consider:\n\n1. Whether the order has been delivered.\n2. Whether the return window is still active (the standard return window is 7 days from the delivery date).\n3. Whether the product is eligible for return (products must be unused, returned in their original packaging with all accessories, manuals, and included items, and not fall under non-returnable categories such as personalized products, products damaged by the customer, products without original packaging, certain hygiene-sensitive products, or products explicitly marked as non-returnable).",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "correctness": 0.8,
+    "relevancy": 0.9,
+    "retrieval_time": 10.097038095991593,
+    "generation_time": 13.516317186993547,
+    "evaluation_time": 4.737001172004966
+  },
+  "fbe756e56b8bea4b3f1c6eb9ca142b7acea4d9540d015884e25cc05eede3bdb9": {
+    "retrieved_sources": [
+      "return_policy.md",
+      "return_policy.md",
+      "refund_policy.md"
+    ],
+    "generated_answer": "Based on the provided company knowledge, the time required for the amount to appear in the customer's account depends on the payment provider.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 0.3333333333333333,
+    "faithfulness": 1.0,
+    "correctness": 0.2,
+    "relevancy": 1.0,
+    "retrieval_time": 7.532329918001778,
+    "generation_time": 2.5106556469982024,
+    "evaluation_time": 41.071248907013796
+  },
+  "8f4b92594e6dbf1dc4c883a004d36c1053c26076257c479f2d2343543fe418c4": {
+    "retrieved_sources": [
+      "refund_policy.md",
+      "return_policy.md",
+      "cancellation_policy.md"
+    ],
+    "generated_answer": "After a return is approved and the returned product passes inspection, the refund is initiated. The time required for the amount to appear in your account depends on the payment provider.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 0.2,
+    "relevancy": 1.0,
+    "retrieval_time": 7.056997517996933,
+    "generation_time": 8.116913859994384,
+    "evaluation_time": 2.8753380079870112
+  },
+  "444236a7129ec123b5b9aa27de908d2eb64cad409fc0b2078eb01ceab0784c4f": {
+    "retrieved_sources": [
+      "return_policy.md",
+      "return_policy.md",
+      "cancellation_policy.md"
+    ],
+    "generated_answer": "Based on the provided company knowledge, when you request a return, the system first verifies if the order has been delivered, if the return window is still active, and if the product is eligible. If the return request is approved, a pickup may be scheduled. \n\nThe knowledge does not state that you automatically get a refund upon requesting a return; rather, \"REFUND_INITIATED\" and \"REFUND_COMPLETED\" are tracked as later states in the return process (after steps like pickup and return received). \n\nI do not have enough specific information to confirm if the refund is automatic upon simply requesting a return.",
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "correctness": 0.9,
+    "relevancy": 0.85,
+    "retrieval_time": 9.176629690016853,
+    "generation_time": 17.056655376014533,
+    "evaluation_time": 14.001726018002955
+  },
+  "5f2fb02dc548adbe34270fe3373de5a9d5c63a54a8c639b93b9c1b1e226c527b": {
+    "retrieved_sources": [
+      "return_policy.md",
+      "return_policy.md",
+      "refund_policy.md"
+    ],
+    "generated_answer": "Based on the provided company knowledge, the time required for the amount to appear in the customer's account depends on the payment provider. The knowledge does not specify an exact number of business days for refund processing.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 0.3333333333333333,
+    "faithfulness": 1.0,
+    "correctness": 0.0,
+    "relevancy": 1.0,
+    "retrieval_time": 6.649278203985887,
+    "generation_time": 5.912464223016286,
+    "evaluation_time": 7.755116921005538
+  },
+  "c8564c6504d3ee7590966a53e1e161380e818252bc9a118b294a3380615ad9cf": {
+    "retrieved_sources": [
+      "return_policy.md",
+      "return_policy.md",
+      "refund_policy.md"
+    ],
+    "generated_answer": "After a return is approved and the returned product passes inspection, the refund is initiated. The time required for the amount to appear in your account depends on the payment provider.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 0.3333333333333333,
+    "faithfulness": 1.0,
+    "correctness": 0.4,
+    "relevancy": 1.0,
+    "retrieval_time": 2.7077254810137674,
+    "generation_time": 5.570117805997143,
+    "evaluation_time": 7.064162285998464
+  },
+  "10bba049dee91bb37c9d23e6c86498f08ec719a5fb0af2b5c9a9fd43f8562430": {
+    "retrieved_sources": [
+      "refund_policy.md",
+      "return_policy.md",
+      "cancellation_policy.md"
+    ],
+    "generated_answer": "Based on the provided company knowledge, after a return is approved and the returned product passes inspection, the refund is initiated. Therefore, a refund is not processed before the return is approved.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "relevancy": 1.0,
+    "retrieval_time": 10.304036062996602,
+    "generation_time": 1.5828157979995012,
+    "evaluation_time": 35.3136459380039
+  },
+  "32e497f704bdf1528a0e2d48e79399b7d3df1dc1806684b8aebf73495ce6c14f": {
+    "retrieved_sources": [
+      "refund_policy.md",
+      "return_policy.md",
+      "cancellation_policy.md"
+    ],
+    "generated_answer": "Based on the provided company knowledge, after a return is approved, a pickup may be scheduled. Once the returned product passes inspection, the refund is initiated.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 0.2,
+    "relevancy": 1.0,
+    "retrieval_time": 2.6288501800154336,
+    "generation_time": 5.07187631301349,
+    "evaluation_time": 2.6349396660225466
+  },
+  "2121a624b802ef18ba65afc58c53b53b47de8780e835ce0b4edf3367c4feaa03": {
+    "retrieved_sources": [
+      "return_policy.md",
+      "refund_policy.md",
+      "return_policy.md"
+    ],
+    "generated_answer": "Based on the provided company knowledge, the time required for the amount to appear in the customer's account depends on the payment provider. I do not have enough information to confirm if your refund will arrive in one day.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "correctness": 0.5,
+    "relevancy": 1.0,
+    "retrieval_time": 2.8075040580006316,
+    "generation_time": 1.4730922890012152,
+    "evaluation_time": 7.596792869997444
+  },
+  "042744ab115b68a4daaec69a070708273aae4f6f2b4d32c49370b4ace63f113c": {
+    "retrieved_sources": [
+      "refund_policy.md",
+      "refund_policy.md",
+      "payment_faq.md"
+    ],
+    "generated_answer": "Yes, the refund policy mentions that after a return is approved and the returned product passes inspection, the refund is initiated, and the time required for the amount to appear in the customer's account depends on the payment provider.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 0.5,
+    "relevancy": 1.0,
+    "retrieval_time": 6.751533716014819,
+    "generation_time": 5.093076631019358,
+    "evaluation_time": 1.74769291098346
+  },
+  "5394d298e4651ed04ceed5570ea6ab9ec086a2e22da2bb2f12499cb606ee520d": {
+    "retrieved_sources": [
+      "return_policy.md",
+      "refund_policy.md",
+      "cancellation_policy.md"
+    ],
+    "generated_answer": "I do not have enough information to guarantee that every refund will be completed in exactly 5 days. According to the company knowledge, the time required for the amount to appear in the customer's account depends on the payment provider.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 0.5,
+    "faithfulness": 1.0,
+    "correctness": 0.8,
+    "relevancy": 1.0,
+    "retrieval_time": 9.95812272297917,
+    "generation_time": 2.3588452789990697,
+    "evaluation_time": 1.4511808399984147
+  },
+  "2a198dd88e340e031a362a730f297146857a6dd5234298e2ca22809647cb3454": {
+    "retrieved_sources": [
+      "shipping_policy.md",
+      "return_policy.md",
+      "return_policy.md"
+    ],
+    "generated_answer": "Standard delivery normally takes 3\u20137 business days after shipment.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 0.8,
+    "relevancy": 1.0,
+    "retrieval_time": 1.935931387997698,
+    "generation_time": 5.994584889995167,
+    "evaluation_time": 7.686624963011127
+  },
+  "25843024caf2a9d8769464a90998a0a092be1baa6298d827e0c1614922281336": {
+    "retrieved_sources": [
+      "shipping_policy.md",
+      "return_policy.md",
+      "shipping_policy.md"
+    ],
+    "generated_answer": "Standard delivery normally takes 3\u20137 business days after shipment. \n\nDelivery estimates may vary depending on:\n- Destination\n- Carrier availability\n- Product availability\n- Weather\n- Holidays\n- Unexpected transportation delays",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 0.8,
+    "relevancy": 1.0,
+    "retrieval_time": 5.526960696995957,
+    "generation_time": 9.202863163984148,
+    "evaluation_time": 1.3437906979816034
+  },
+  "6e2573daefbe7e156920dc887ba90fdd46c5b72422bc67841712436690bb8cdf": {
+    "retrieved_sources": [
+      "shipping_policy.md",
+      "return_policy.md",
+      "return_policy.md"
+    ],
+    "generated_answer": "Standard delivery normally takes 3\u20137 business days after shipment.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 0.8,
+    "relevancy": 1.0,
+    "retrieval_time": 3.9463338700006716,
+    "generation_time": 1.7399204669927713,
+    "evaluation_time": 6.402782674995251
+  },
+  "aa4630d4e5c7e1ba2f87e248e9ce99e44186f5561ea106c38b86c4471afcb038": {
+    "retrieved_sources": [
+      "shipping_policy.md",
+      "shipping_policy.md",
+      "cancellation_policy.md"
+    ],
+    "generated_answer": "I do not have enough information to answer whether shipping happens on weekends.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "relevancy": 1.0,
+    "retrieval_time": 2.1317593429994304,
+    "generation_time": 5.2119016379874665,
+    "evaluation_time": 7.821181990002515
+  },
+  "2219b4864b9f271b9745be52b21e005305e55247e3d2e42f8134f13fbef832af": {
+    "retrieved_sources": [
+      "shipping_policy.md",
+      "shipping_policy.md",
+      "return_policy.md"
+    ],
+    "generated_answer": "Yes, customers can track shipments using the tracking number associated with their order.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "relevancy": 1.0,
+    "retrieval_time": 2.4155379729927517,
+    "generation_time": 3.161146225989796,
+    "evaluation_time": 1.455053321988089
+  },
+  "d8abdd73234a32bd29cf4be0704ceb58329a2973f45c1e0888d735185c6fe230": {
+    "retrieved_sources": [
+      "shipping_policy.md",
+      "cancellation_policy.md",
+      "shipping_policy.md"
+    ],
+    "generated_answer": "I do not have enough information to answer whether express shipping is available.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 0.0,
+    "relevancy": 1.0,
+    "retrieval_time": 2.82505635599955,
+    "generation_time": 7.581853111012606,
+    "evaluation_time": 1.4813494459958747
+  },
+  "e7bb0f57c0b07fc6876d6050053c676694b4e00e76f43d3d774a0814f1b80184": {
+    "retrieved_sources": [
+      "shipping_policy.md",
+      "return_policy.md",
+      "return_policy.md"
+    ],
+    "generated_answer": "I do not have enough information to answer how fast express delivery is based on the provided company knowledge.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "relevancy": 1.0,
+    "retrieval_time": 2.607941479975125,
+    "generation_time": 1.606581683998229,
+    "evaluation_time": 1.8603851100197062
+  },
+  "ab3bc96bfcded19b8848ca9b3a0e87bd34e97a2eb646d5475e525e12632a592b": {
+    "retrieved_sources": [
+      "shipping_policy.md",
+      "shipping_policy.md",
+      "return_policy.md"
+    ],
+    "generated_answer": "You can track your shipment using the tracking number associated with your order.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "relevancy": 1.0,
+    "retrieval_time": 2.1271366990113165,
+    "generation_time": 4.052982069988502,
+    "evaluation_time": 8.644789679994574
+  },
+  "36f7499fefc4b5314257caf500e69459f3e3f026ff8ca8fe3b947ace77ae5836": {
+    "retrieved_sources": [
+      "shipping_policy.md",
+      "return_policy.md",
+      "shipping_policy.md"
+    ],
+    "generated_answer": "Yes, delivery estimates may vary and shipping can take longer depending on:\n\n- Destination\n- Carrier availability\n- Product availability\n- Weather\n- Holidays\n- Unexpected transportation delays",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "relevancy": 1.0,
+    "retrieval_time": 9.383480475022225,
+    "generation_time": 1.8700868829910178,
+    "evaluation_time": 2.2288122389873024
+  },
+  "43ff6e7dfa5da10067d2c903e1f979597cf22b0954173ab165efbaac6e43dff6": {
+    "retrieved_sources": [
+      "shipping_policy.md",
+      "shipping_policy.md",
+      "cancellation_policy.md"
+    ],
+    "generated_answer": "I do not have enough information to answer whether we provide international shipping.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "relevancy": 1.0,
+    "retrieval_time": 2.84826618200168,
+    "generation_time": 2.0228788550011814,
+    "evaluation_time": 6.029616384010296
+  },
+  "9b9cddfc1a0dbe2b4480a3ffc33ba279ef66155a762a5187cc975dc69bbaff5c": {
+    "retrieved_sources": [
+      "cancellation_policy.md",
+      "cancellation_policy.md",
+      "refund_policy.md"
+    ],
+    "generated_answer": "Customers can normally cancel an order before it has been shipped. \n\nCancellation availability depends on the current order status:\n- **CREATED:** Allowed\n- **CONFIRMED:** Allowed\n- **SHIPPED:** Normally not allowed\n- **OUT_FOR_DELIVERY:** Not allowed\n- **DELIVERED:** Not allowed\n\nAn order that has already been shipped normally cannot be cancelled through the standard cancellation process; you may instead need to wait for delivery and request a return if the product is eligible.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "relevancy": 1.0,
+    "retrieval_time": 9.266328377998434,
+    "generation_time": 3.4540419340191875,
+    "evaluation_time": 1.3951999300043099
+  },
+  "5df2ce0fe4f69dee896f219c882d7530ec4f5f1ce47c1790ce67073159142b45": {
+    "retrieved_sources": [
+      "cancellation_policy.md",
+      "cancellation_policy.md",
+      "refund_policy.md"
+    ],
+    "generated_answer": "Customers can normally cancel an order before it has been shipped. \n\nSpecifically, cancellation availability depends on the order status:\n- **CREATED:** Allowed\n- **CONFIRMED:** Allowed\n- **SHIPPED:** Normally not allowed\n- **OUT_FOR_DELIVERY:** Not allowed\n- **DELIVERED:** Not allowed",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "relevancy": 1.0,
+    "retrieval_time": 4.850696810986847,
+    "generation_time": 1.5209730690112337,
+    "evaluation_time": 1.7246779700217303
+  },
+  "dfb40ca1a8ba794bc7cab23e84f646a54b6ca46d5f29ef03f778a9b7a0ade6ff": {
+    "retrieved_sources": [
+      "cancellation_policy.md",
+      "cancellation_policy.md",
+      "refund_policy.md"
+    ],
+    "generated_answer": "An order that has already been shipped normally cannot be cancelled through the standard cancellation process. \n\nCancellation availability by order status is as follows:\n- **SHIPPED:** Normally not allowed\n\nInstead of cancelling, you may need to wait for delivery and request a return if the product is eligible.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "relevancy": 1.0,
+    "retrieval_time": 3.2939630409819074,
+    "generation_time": 8.438039964996278,
+    "evaluation_time": 1.6086114099889528
+  },
+  "76cfb747c6857e5910e1e6c4d5460b7d62eef4595bedd87d5cba999d908bdb49": {
+    "retrieved_sources": [
+      "cancellation_policy.md",
+      "cancellation_policy.md",
+      "refund_policy.md"
+    ],
+    "generated_answer": "Yes, it is possible. Customers can normally cancel an order before it has been shipped, and cancellation is allowed for orders with a status of CREATED or CONFIRMED.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "relevancy": 1.0,
+    "retrieval_time": 3.2668210830015596,
+    "generation_time": 4.466517145978287,
+    "evaluation_time": 15.103752504015574
+  },
+  "df20ddc80bd87adc6f68e3e5779496e4e141435706a5d010e63dd38db95fd1dd": {
+    "retrieved_sources": [
+      "cancellation_policy.md",
+      "cancellation_policy.md",
+      "refund_policy.md"
+    ],
+    "generated_answer": "An order that has already been shipped normally cannot be cancelled through the standard cancellation process.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 0.9,
+    "relevancy": 1.0,
+    "retrieval_time": 2.712591560994042,
+    "generation_time": 3.240364161989419,
+    "evaluation_time": 1.5203998910146765
+  },
+  "5c69324addc0f751abbde02352e15c53cf2023cf0ec6049724f1909a7f60fdc9": {
+    "retrieved_sources": [
+      "warranty_policy.md",
+      "product_faq.md",
+      "warranty_policy.md"
+    ],
+    "generated_answer": "Yes, products covered by a manufacturer or seller warranty may be eligible for repair or replacement during the applicable warranty period. Warranty duration depends on the product.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 0.5,
+    "relevancy": 1.0,
+    "retrieval_time": 4.044230428989977,
+    "generation_time": 2.9495038359891623,
+    "evaluation_time": 7.339064887986751
+  },
+  "a906e7152ef489624b4c6194ef234690fa926befcad3bd6c7fbfd574f048928f": {
+    "retrieved_sources": [
+      "warranty_policy.md",
+      "return_policy.md",
+      "return_policy.md"
+    ],
+    "generated_answer": "Warranty duration depends on the product.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 0.2,
+    "relevancy": 1.0,
+    "retrieval_time": 10.118918586988002,
+    "generation_time": 7.6887529809901025,
+    "evaluation_time": 56.294354870013194
+  },
+  "761dfc9f681f11e2fbf8c8dbf3bacc11d1b4f3a44a9012a26a79fcb32a42bf92": {
+    "retrieved_sources": [
+      "warranty_policy.md",
+      "warranty_policy.md",
+      "return_policy.md"
+    ],
+    "generated_answer": "No, warranty claims may be rejected for accidental damage.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "relevancy": 1.0,
+    "retrieval_time": 2.1244980809860863,
+    "generation_time": 6.745851496991236,
+    "evaluation_time": 2.3516253489942756
+  },
+  "c6c84a257a01caf45e3751a07e940a8709587818d54e100cd7763a35fe356868": {
+    "retrieved_sources": [
+      "warranty_policy.md",
+      "warranty_policy.md",
+      "return_policy.md"
+    ],
+    "generated_answer": "Based on the provided company knowledge, the warranty duration depends on the product, and products may be eligible for repair or replacement during the applicable warranty period. However, the knowledge does not specify whether a warranty claim can be made after 12 months. Therefore, I do not have enough information to answer your question.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 0.0,
+    "relevancy": 0.5,
+    "retrieval_time": 1.9760122600127943,
+    "generation_time": 1.1505331090011168,
+    "evaluation_time": 10.94291688699741
+  },
+  "44f03377f6839469f6f7908d810067180ca81a27d0718440f191455c5084dca8": {
+    "retrieved_sources": [
+      "warranty_policy.md",
+      "warranty_policy.md",
+      "product_faq.md"
+    ],
+    "generated_answer": "Based on the provided company knowledge, products covered by a manufacturer or seller warranty may be eligible for repair or replacement during the applicable warranty period. Warranty duration depends on the product.",
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "mrr": 1.0,
+    "faithfulness": 1.0,
+    "correctness": 0.8,
+    "relevancy": 1.0,
+    "retrieval_time": 1.4866544539981987,
+    "generation_time": 1.4383196299895644,
+    "evaluation_time": 1.1403258740028832
+  },
+  "4f8b0ad1a12fc726cf8a3f709849a1bf1ed9b33859076a106fd11f75291aaf05": {
+    "retrieved_sources": [
+      "payment_faq.md",
+      "refund_policy.md",
+      "payment_faq.md"
+    ],
+    "generated_answer": "Based on the provided company knowledge, the platform supports the following payment methods:\n\n- Credit cards\n- Debit cards\n- UPI\n- Other supported online payment methods\n\nPlease note that available payment methods may vary depending on the customer's location.",
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "correctness": 0.8,
+    "relevancy": 1.0,
+    "retrieval_time": 7.175911925005494,
+    "generation_time": 3.181635773013113,
+    "evaluation_time": 0.9718328739982098
+  },
+  "092f3883a7c4a381fcd85ccc269f9806cba0c412f33031d7b7d0253c20bbe816": {
+    "retrieved_sources": [
+      "payment_faq.md",
+      "refund_policy.md",
+      "payment_faq.md"
+    ],
+    "generated_answer": "Yes, the platform supports UPI as a payment method, though available payment methods may vary depending on the customer's location.",
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "relevancy": 0.8,
+    "retrieval_time": 1.1569220300007146,
+    "generation_time": 2.904641417990206,
+    "evaluation_time": 49.23618940799497
+  },
+  "ad39f9b0f8a93e874760af28bfe3d4b5a6de3f0cbafb0fa0924fcfb4f1d242ca": {
+    "retrieved_sources": [
+      "payment_faq.md",
+      "refund_policy.md",
+      "cancellation_policy.md"
+    ],
+    "generated_answer": "Yes, the platform supports credit cards.",
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "relevancy": 1.0,
+    "retrieval_time": 2.0301905179803725,
+    "generation_time": 1.2973659159906674,
+    "evaluation_time": 7.370344292983646
+  },
+  "02e53daf734c01ab00cfc16ec2a95945db50021db5923c68345df61b49f5b2c8": {
+    "retrieved_sources": [
+      "payment_faq.md",
+      "payment_faq.md",
+      "refund_policy.md"
+    ],
+    "generated_answer": "I do not have enough information to answer your question.",
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "correctness": 0.0,
+    "relevancy": 0.0,
+    "retrieval_time": 6.222866436000913,
+    "generation_time": 9.65242236800259,
+    "evaluation_time": 1.5490011939837132
+  },
+  "5eb28e07767b290274cc86f565a1bb94b3bfc49afe54fb4128d0066abe6fba37": {
+    "retrieved_sources": [
+      "payment_faq.md",
+      "payment_faq.md",
+      "cancellation_policy.md"
+    ],
+    "generated_answer": "I do not have enough information to answer whether you can pay with cryptocurrency.",
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "correctness": 0.5,
+    "relevancy": 0.5,
+    "retrieval_time": 3.92400255301618,
+    "generation_time": 39.69472041199333,
+    "evaluation_time": 1.612319172010757
+  },
+  "1554b2ccb620055d3dc9e97121a06ac709915ccdc27695d8fa65fca1699dcea6": {
+    "retrieved_sources": [
+      "product_faq.md",
+      "product_faq.md",
+      "warranty_policy.md"
+    ],
+    "generated_answer": "Based on the company knowledge, the product catalog may contain the following information:\n\n- Product name\n- Description\n- Category\n- Price\n- Specifications\n- Available quantity\n- Brand\n- Warranty information",
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "correctness": 0.8,
+    "relevancy": 1.0,
+    "retrieval_time": 2.369936033996055,
+    "generation_time": 1.5260053069796413,
+    "evaluation_time": 1.4066047329979483
+  },
+  "dfe262310544a7d6925217367f317ce0058710f2483a098e19260d37d531acda": {
+    "retrieved_sources": [
+      "product_faq.md",
+      "product_faq.md",
+      "warranty_policy.md"
+    ],
+    "generated_answer": "Based on the provided company knowledge, the product catalog may contain product specifications. However, the knowledge does not explicitly state whether you can view them before buying. Therefore, I do not have enough information to answer your question.",
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "correctness": 0.2,
+    "relevancy": 0.5,
+    "retrieval_time": 8.278509583004052,
+    "generation_time": 1.8549416750029195,
+    "evaluation_time": 1.7489357439917512
+  },
+  "b0c23c9ac0815387a7f2b53cb085fa97de4ab0a56d9931c5bcabd1dfb2ff5b17": {
+    "retrieved_sources": [
+      "product_faq.md",
+      "product_faq.md",
+      "return_policy.md"
+    ],
+    "generated_answer": "Based on the provided company knowledge, the product catalog may contain:\n\n- Product name\n- Description\n- Category\n- Price\n- Specifications\n- Available quantity\n- Brand\n- Warranty information\n\nHowever, the provided knowledge does not specify where you can find these details. Therefore, I do not have enough information to answer that question.",
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "correctness": 0.2,
+    "relevancy": 0.5,
+    "retrieval_time": 3.040358867001487,
+    "generation_time": 7.719650475977687,
+    "evaluation_time": 5.34371898000245
+  },
+  "8866acdb2408ade68641ad17224e12a23be75443932c6d5c0e535fc368e5e314": {
+    "retrieved_sources": [
+      "product_faq.md",
+      "product_faq.md",
+      "warranty_policy.md"
+    ],
+    "generated_answer": "I do not have enough information to answer whether every product has the same specifications.",
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "correctness": 0.0,
+    "relevancy": 0.0,
+    "retrieval_time": 5.204266700980952,
+    "generation_time": 1.4388525660033338,
+    "evaluation_time": 4.8093970289919525
+  },
+  "68fd89969db778f0902898553b40be71bcc63aac97382bb1614ef09ccf28c382": {
+    "retrieved_sources": [
+      "warranty_policy.md",
+      "return_policy.md",
+      "warranty_policy.md"
+    ],
+    "generated_answer": "I do not have enough information to answer that question.",
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "faithfulness": 1.0,
+    "correctness": 1.0,
+    "relevancy": 1.0,
+    "retrieval_time": 5.0024614069843665,
+    "generation_time": 7.098710533988196,
+    "evaluation_time": 1.1217421719920821
+  }
+}

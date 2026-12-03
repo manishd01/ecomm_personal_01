@@ -41,6 +41,21 @@ services:
   # =========================================================
   # KAFKA
   # =========================================================
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafka-ui
+
+    environment:
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+      KAFKA_CLUSTERS_0_ZOOKEEPER: zookeeper:2181
+
+    depends_on:
+      - kafka
+      - zookeeper
+
+    networks:
+      - app-network
 
   kafka:
     image: confluentinc/cp-kafka:7.2.1
@@ -239,6 +254,26 @@ services:
         condition: service_started
 
   # =========================================================
+  # AI SERVICE
+  # =========================================================
+  ai-service:
+    build:
+      context: .
+      dockerfile: ai-service/Dockerfile
+
+    image: manishhd01/ai-service:latest
+
+    container_name: ai-service
+
+    restart: unless-stopped
+
+    environment:
+      # OPENAI_API_KEY: ${OPENAI_API_KEY}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+
+    volumes:
+      - ./ai-service/data/chroma:/app/data/chroma
+  # =========================================================
   # FRONTEND
   # =========================================================
 
@@ -258,12 +293,13 @@ services:
     stdin_open: true
     tty: true
 
-    depends_on:
-      - order-service
-      - inventory-service
-      - payment-service
-      - customer-service
-      - notification-service
+    # not needed. not a compulsion
+    # depends_on:
+    #   - order-service
+    #   - inventory-service
+    #   - payment-service
+    #   - customer-service
+    #   - notification-service
 
     # volumes:
     #   - ./frontend:/app
@@ -325,26 +361,26 @@ services:
   # JENKINS
   # =========================
 
-  jenkins:
-    build:
-      context: ./jenkins
-    container_name: jenkins
-    restart: unless-stopped
-    environment:
-      - JAVA_OPTS=-Djenkins.install.runSetupWizard=false #needed for mirgation, want to use, old user and datafor jenkins
-    ports:
-      - "8081:8080"
-      - "50000:50000"
+  # jenkins:
+  #   build:
+  #     context: ./jenkins
+  #   container_name: jenkins
+  #   restart: unless-stopped
+  #   environment:
+  #     - JAVA_OPTS=-Djenkins.install.runSetupWizard=false #needed for mirgation, want to use, old user and datafor jenkins
+  #   ports:
+  #     - "8081:8080"
+  #     - "50000:50000"
 
-    volumes:
-      # - jenkins_home:/var/jenkins_home
-      - ecomm_jenkins_home:/var/jenkins_home #for using old data forjenkins
-      - /var/run/docker.sock:/var/run/docker.sock
+  #   volumes:
+  #     # - jenkins_home:/var/jenkins_home
+  #     - ecomm_jenkins_home:/var/jenkins_home #for using old data forjenkins
+  #     - /var/run/docker.sock:/var/run/docker.sock
 
-    group_add:
-      - "109"
-    networks:
-      - app-network
+  #   group_add:
+  #     - "109"
+  #   networks:
+  #     - app-network
 
 # =========================================================
 # VOLUMES
@@ -357,13 +393,27 @@ volumes:
   zookeeper_data:
   zookeeper_log:
   # jenkins_home:
+  ai_huggingface_cache:
   ecomm_jenkins_home:
     external: true
     name: ecomm_jenkins_home
+  # ai_chroma_data: #already written in servcie codeL volumes:----
+  ai_pip_cache:
 
 networks:
   app-network:
     driver: bridge
+
+# -
+
+# Development
+# docker compose --env-file .env.development up -d
+
+# # Production
+# docker compose --env-file .env.production up -d
+# ---------------------------------------------------
+# -----------------------------------------------------
+# ----------------------------------------------------
 
 # # services:
 # # test comment:

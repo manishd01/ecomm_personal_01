@@ -9,3 +9,6 @@ alembic
 requests
 pytest
 httpx
+
+pwdlib[argon2]
+PyJWT

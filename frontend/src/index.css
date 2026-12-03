@@ -15,3 +15,14 @@ code {
 #root {
   min-height: 100vh;
 }
+
+/* auth */
+
+.auth-button {
+  display: inline-block;
+  padding: 8px 16px;
+  margin-left: 10px;
+  text-decoration: none;
+  border-radius: 5px;
+  cursor: pointer;
+}

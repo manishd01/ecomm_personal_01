@@ -7,29 +7,77 @@ import { API_BASE_URLS } from "../config/apiConfig";
  * @param {object} options - fetch options
  * @returns {Promise} - Response data or error
  */
-export const apiRequest = async (url, options = {}) => {
+//api req dunciton:
+export const apiRequest = async (url, options = {}, accessToken = null) => {
   const defaultOptions = {
+    ...options,
+
     headers: {
       "Content-Type": "application/json",
+
+      ...(accessToken && {
+        Authorization: `Bearer ${accessToken}`,
+      }),
+
+      ...options.headers,
     },
-    ...options,
+
+    credentials: "include",
   };
-  console.log("API Request URL:---", url);
+
+  console.log("=================================");
+  console.log("API Request URL:", url);
+  console.log("API Request Options:", defaultOptions);
+  console.log("=================================");
+
   try {
+    console.log("🔥 BEFORE FETCH");
+
     const response = await fetch(url, defaultOptions);
 
-    if (!response.ok) {
-      throw new Error(
-        `HTTP Error: ${response.status} - ${response.statusText}`,
-      );
+    console.log("🔥 AFTER FETCH");
+    console.log("🔥 STATUS:", response.status);
+    console.log("🔥 STATUS TEXT:", response.statusText);
+
+    // ---------------------------------------------
+    // Read response
+    // ---------------------------------------------
+
+    const contentType = response.headers.get("content-type");
+
+    let data = null;
+
+    if (contentType && contentType.includes("application/json")) {
+      data = await response.json();
+    } else {
+      data = await response.text();
     }
 
-    const data = await response.json();
-    console.log("data----------:", data);
-    return { success: true, data };
+    console.log("🔥 BACKEND RESPONSE:", data);
+
+    // ---------------------------------------------
+    // Handle HTTP errors
+    // ---------------------------------------------
+
+    if (!response.ok) {
+      return {
+        success: false,
+        error:
+          data?.detail || data?.message || `HTTP Error: ${response.status}`,
+      };
+    }
+
+    return {
+      success: true,
+      data,
+    };
   } catch (error) {
-    console.error("API Request Error:", error);
-    return { success: false, error: error.message };
+    console.error("🔥 REAL FETCH ERROR:", error);
+
+    return {
+      success: false,
+      error: error.message || "Network error",
+    };
   }
 };
 
@@ -100,6 +148,33 @@ export const customerAPI = {
     apiRequest(`${API_BASE_URLS.CUSTOMERS}/customers/${id}`, {
       method: "DELETE",
     }),
+};
+// Authentication API calls
+// Authentication API calls
+export const authAPI = {
+  login: async (credentials) => {
+    return await apiRequest(`${API_BASE_URLS.CUSTOMERS}/auth/login`, {
+      method: "POST",
+      body: JSON.stringify(credentials),
+    });
+  },
+
+  register: async (userData) => {
+    return await apiRequest(`${API_BASE_URLS.CUSTOMERS}/auth/register`, {
+      method: "POST",
+      body: JSON.stringify(userData),
+    });
+  },
+
+  getCurrentUser: async (accessToken) => {
+    return await apiRequest(
+      `${API_BASE_URLS.CUSTOMERS}/customers/me`,
+      {
+        method: "GET",
+      },
+      accessToken,
+    );
+  },
 };
 
 // Payment Service API calls
@@ -199,6 +274,7 @@ export default {
   orderAPI,
   inventoryAPI,
   customerAPI,
+  authAPI,
   paymentAPI,
   notificationAPI,
   shippingAPI,

@@ -1,346 +1,319 @@
-# E-Commerce Microservices Application
+# E-Commerce Microservices
 
-A full-stack e-commerce microservices application with order management, inventory, customer management, payment processing, and notifications.
+A containerized e-commerce application built from independently deployable Python APIs and a React frontend. The platform covers customer accounts, orders, inventory, payments, notifications, shipping, and an AI-powered support assistant. MySQL stores service data, Kafka supports event-driven communication, and Grafana/Loki provide a local observability stack.
+
+> **Project status:** This repository is an application/demo project, not a turnkey production commerce platform. Review the security and deployment notes before exposing it to a network.
+
+## Contents
+
+- [Features](#features)
+- [Architecture](#architecture)
+- [Services and ports](#services-and-ports)
+- [Technology stack](#technology-stack)
+- [Prerequisites](#prerequisites)
+- [Run locally with Docker Compose](#run-locally-with-docker-compose)
+- [Configuration](#configuration)
+- [Useful URLs](#useful-urls)
+- [API overview](#api-overview)
+- [Data and migrations](#data-and-migrations)
+- [Development](#development)
+- [Tests](#tests)
+- [CI/CD and deployment](#cicd-and-deployment)
+- [Observability](#observability)
+- [Troubleshooting](#troubleshooting)
+- [Security notes](#security-notes)
+- [Repository layout](#repository-layout)
+
+## Features
+
+- Customer registration, login, and customer profile management.
+- Order creation and order-status management.
+- Inventory management, including stock adjustments.
+- Payment records and payment status management.
+- Customer notifications, including unread notification queries.
+- Shipment creation, tracking, and validated shipment-status transitions.
+- A support assistant using retrieval-augmented generation (RAG) over Markdown policy and FAQ content. The AI service includes document ingestion, retrieval/reranking components, and evaluation utilities.
+- A React dashboard for commerce operations and service health.
+- Docker Compose profiles for development, production image deployment, and testing.
 
 ## Architecture
 
-This application consists of the following microservices:
+```text
+                         +----------------------+
+                         | React frontend       |
+                         +----------+-----------+
+                                    |
+            +-----------------------+------------------------+
+            |         |          |         |          |      |
+      Order API  Inventory API Customer API Payment API Shipping API
+            |         |          |         |          |      |
+            +--------------------------+---------------------+
+                                       |
+                              +--------+--------+
+                              | MySQL 8         |
+                              | service schemas |
+                              +-----------------+
 
-### 1. **Order Service** (Port 8000)
+       Order / payment / shipping event workflows use Kafka
+       AI support: frontend -> AI API -> retrieval + Gemini
+       Logs: Docker -> Promtail -> Loki -> Grafana
+```
 
-- Manages customer orders
-- CRUD operations for orders
-- Inter-service communication with other services
-- **Endpoints:**
-  - `GET /api/orders` - List all orders
-  - `GET /api/orders/{order_id}` - Get specific order
-  - `POST /api/orders` - Create new order
-  - `PUT /api/orders/{order_id}` - Update order
-  - `DELETE /api/orders/{order_id}` - Delete order
-  - `GET /api/health` - Health check
+Services run as separate containers and connect over the Compose network using service names. The API services use FastAPI and SQLAlchemy/Alembic; the frontend calls each API using its configured host and port.
 
-### 2. **Inventory Service** (Port 8001)
+## Services and ports
 
-- Manages product inventory
-- Stock level management
-- CRUD operations for inventory items
-- **Endpoints:**
-  - `GET /api/inventory` - List all items
-  - `GET /api/inventory/{item_id}` - Get specific item
-  - `POST /api/inventory` - Add new item
-  - `PUT /api/inventory/{item_id}` - Update item
-  - `DELETE /api/inventory/{item_id}` - Delete item
-  - `GET /api/health` - Health check
+The development Compose overlay publishes these ports on the host. The base Compose file alone does not publish the application ports.
 
-### 3. **Customer Service** (Port 8002)
+| Component | Host port | Purpose |
+| --- | ---: | --- |
+| Frontend | `3000` | React development server |
+| Order service | `8000` | Orders and order status |
+| Inventory service | `8001` | Products and stock |
+| Customer service | `8002` | Customer profiles and authentication |
+| Payment service | `8003` | Payment records |
+| Notification service | `8004` | Customer notifications |
+| Shipping service | `8005` | Shipments and tracking |
+| Kafka UI | `8086` | Local Kafka cluster UI |
+| AI service | `8007` | Support assistant and AI health check |
+| MySQL | `3307` | Local database access |
+| Kafka | `9092` | Local Kafka broker |
+| ZooKeeper | `2181` | Kafka coordination |
+| Loki | `3100` | Log aggregation API |
+| Grafana | `3001` | Dashboards |
 
-- Manages customer information
-- Customer profile management
-- CRUD operations for customers
-- Email validation
-- **Endpoints:**
-  - `GET /api/customers` - List all customers
-  - `GET /api/customers/{customer_id}` - Get specific customer
-  - `GET /api/customers/email/{email}` - Get customer by email
-  - `POST /api/customers` - Create new customer
-  - `PUT /api/customers/{customer_id}` - Update customer
-  - `DELETE /api/customers/{customer_id}` - Delete customer
-  - `GET /api/health` - Health check
+Containers use their internal service ports (typically `8000` for each API). Host ports above come from `docker-compose.dev.yml`; production mappings are in `docker-compose.prod.yml`.
 
-### 4. **Payment Service** (Port 8003)
+## Technology stack
 
-- Manages payment processing
-- Payment status tracking
-- CRUD operations for payments
-- Query payments by order
-- **Endpoints:**
-  - `GET /api/payments` - List all payments
-  - `GET /api/payments/{payment_id}` - Get specific payment
-  - `GET /api/payments/order/{order_id}` - Get payments for order
-  - `POST /api/payments` - Create new payment
-  - `PUT /api/payments/{payment_id}` - Update payment
-  - `DELETE /api/payments/{payment_id}` - Delete payment
-  - `GET /api/health` - Health check
-
-### 5. **Notification Service** (Port 8004)
-
-- Manages customer notifications
-- Notification delivery tracking
-- CRUD operations for notifications
-- Query unread notifications
-- **Endpoints:**
-  - `GET /api/notifications` - List all notifications
-  - `GET /api/notifications/{notification_id}` - Get specific notification
-  - `GET /api/notifications/customer/{customer_id}` - Get customer notifications
-  - `GET /api/notifications/customer/{customer_id}/unread` - Get unread notifications
-  - `POST /api/notifications` - Create new notification
-  - `PUT /api/notifications/{notification_id}` - Update notification
-  - `DELETE /api/notifications/{notification_id}` - Delete notification
-  - `GET /api/health` - Health check
-
-### 6. **Frontend** (Port 3000)
-
-- React-based frontend application
-- User interface for the e-commerce platform
-
-## Technology Stack
-
-- **Backend Framework:** FastAPI (Python)
-- **Database:** MySQL
-- **Authentication:** Basic CORS
-- **Containerization:** Docker & Docker Compose
-- **HTTP Client:** Requests library for inter-service communication
+- **Frontend:** React 18, React Router, Nginx for the production image.
+- **APIs:** Python, FastAPI, Uvicorn, SQLAlchemy, Alembic.
+- **Persistence:** MySQL 8 with a database per service.
+- **Messaging:** Apache Kafka with ZooKeeper.
+- **AI:** LangChain, ChromaDB, Hugging Face sentence-transformers, BM25, and Google Gemini.
+- **Containers:** Docker and Docker Compose.
+- **Observability:** Promtail, Loki, Grafana.
+- **CI/CD:** Jenkins pipeline, Docker Hub images, and a configured EC2 deployment target.
 
 ## Prerequisites
 
-- Docker & Docker Compose installed
-- Python 3.9+ (if running locally without Docker)
-- MySQL 8.0+
+- Docker Desktop (or Docker Engine) with the Docker Compose v2 plugin.
+- Git, if cloning the project.
+- A Google Gemini API key to use AI-generated assistant answers.
 
-## Installation & Running
+Python and Node.js are needed only when running or testing components directly on the host rather than in containers.
 
-### Using Docker Compose (Recommended)
+## Run locally with Docker Compose
 
-1. **Navigate to the project directory:**
+Run commands from the `ecommerce-microservices` directory.
 
-   ```bash
-   cd ecommerce-microservices
+1. Create a local development environment file named `.env.development`:
+
+   ```dotenv
+   REACT_APP_API_HOST=http://localhost
+   REACT_APP_ENV=development
+   JWT_SECRET_KEY=replace-with-a-long-random-development-secret
+   GEMINI_API_KEY=replace-with-your-gemini-api-key
    ```
 
-2. **Start all services:**
+   The Gemini key is needed for AI answers. Keep real credentials out of source control; do not use development values in production.
+
+2. Build and start the development stack:
 
    ```bash
-   docker-compose up -d --build
+   docker compose --env-file .env.development \
+     -f docker-compose.yml \
+     -f docker-compose.dev.yml \
+     up -d --build
    ```
 
-   This will:
-   - Build all service images
-   - Create and start MySQL database
-   - Start all microservices
-   - Start the frontend application
-
-3. **Access the services:**
-   - Frontend: http://localhost:3000
-   - Order Service: http://localhost:8000
-   - Inventory Service: http://localhost:8001
-   - Customer Service: http://localhost:8002
-   - Payment Service: http://localhost:8003
-   - Notification Service: http://localhost:8004
-
-4. **View logs:**
+3. Check container status and follow logs:
 
    ```bash
-   docker-compose logs -f [service-name]
-   # Example: docker-compose logs -f order-service
+   docker compose -f docker-compose.yml -f docker-compose.dev.yml ps
+   docker compose -f docker-compose.yml -f docker-compose.dev.yml logs -f
    ```
 
-5. **Stop all services:**
+4. Open the [frontend](http://localhost:3000), or visit one of the service docs listed in [Useful URLs](#useful-urls).
+
+5. Stop the stack:
 
    ```bash
-   docker-compose down
+   docker compose -f docker-compose.yml -f docker-compose.dev.yml down
    ```
 
-6. **Stop and remove volumes (reset data):**
-   ```bash
-   docker-compose down -v
-   ```
-
-### Running Individual Services Locally
-
-Each service requires the same dependencies:
-
-1. **Install dependencies:**
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-2. **Run a service:**
-   ```bash
-   cd [service-name]
-   uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-   ```
-
-## Database Setup
-
-The database is automatically initialized via `init.sql` which creates the following databases:
-
-- `order_db` - Orders database
-- `inventory_db` - Inventory database
-- `customer_db` - Customers database
-- `payment_db` - Payments database
-- `notification_db` - Notifications database
-
-## API Documentation
-
-Each service provides automatic API documentation:
-
-- **Swagger UI:** `http://localhost:[port]/docs`
-- **ReDoc:** `http://localhost:[port]/redoc`
-
-Example:
-
-- Order Service Docs: http://localhost:8000/docs
-
-## Inter-Service Communication
-
-Services communicate with each other using HTTP requests. A `ServiceClient` utility is available in each service's `services/service_client.py`:
-
-```python
-from app.services.service_client import service_client
-
-# Example: Get customer from customer service
-customer = service_client.get("customer", "/customers/1")
-
-# Example: Create a payment
-payment_data = {
-    "order_id": 1,
-    "customer_id": 1,
-    "amount": 100.00,
-    "payment_method": "credit_card"
-}
-payment = service_client.post("payment", "/payments", payment_data)
-```
-
-## Service URLs (Internal Communication)
-
-Services use the following internal URLs for communication:
-
-- Order Service: `http://order-service:8000`
-- Inventory Service: `http://inventory-service:8000`
-- Customer Service: `http://customer-service:8000`
-- Payment Service: `http://payment-service:8000`
-- Notification Service: `http://notification-service:8000`
-
-## Health Checks
-
-Each service provides a health check endpoint:
+To delete persisted local databases, Kafka data, and Grafana data as well, use `down -v`. This permanently removes the named Compose volumes:
 
 ```bash
-curl http://localhost:8000/api/health
+docker compose -f docker-compose.yml -f docker-compose.dev.yml down -v
 ```
 
-Response:
+The development overlay bind-mounts service source and enables the React development server and AI API reload mode. On first startup, image builds and AI model downloads can take several minutes.
 
-```json
-{
-  "status": "Order Service is running"
-}
+## Configuration
+
+Compose reads `${VARIABLE}` substitutions from the shell environment or an env file passed with `--env-file`. The development Compose file also loads `.env.development` into the customer service container.
+
+| Variable | Used by | Notes |
+| --- | --- | --- |
+| `REACT_APP_API_HOST` | Frontend build/runtime configuration | Host portion of API URLs; use `http://localhost` for the local Compose development setup. |
+| `REACT_APP_ENV` | Frontend | Build environment value. |
+| `JWT_SECRET_KEY` | Customer service | Required to sign authentication tokens. Set a strong, unique value. |
+| `GEMINI_API_KEY` | AI service | Required when generating answers with Gemini. |
+| `DB_HOST`, `DB_PORT`, `DB_NAME` | API services | Compose supplies the MySQL host and each service's database name. |
+| `DB_USER`, `DB_PASSWORD` | API services | Database credentials; configure secure values for any non-local deployment. |
+
+The repository does not include a root `.env.development` template. Create it locally as shown above and do not commit secrets. Docker Compose may warn when an interpolated variable is unset.
+
+## Useful URLs
+
+| Resource | URL |
+| --- | --- |
+| Frontend | <http://localhost:3000> |
+| Order API docs | <http://localhost:8000/docs> |
+| Inventory API docs | <http://localhost:8001/docs> |
+| Customer API docs | <http://localhost:8002/docs> |
+| Payment API docs | <http://localhost:8003/docs> |
+| Notification API docs | <http://localhost:8004/docs> |
+| Shipping API docs | <http://localhost:8005/docs> |
+| AI API docs | <http://localhost:8007/docs> |
+| Kafka UI | <http://localhost:8086> |
+| Grafana | <http://localhost:3001> |
+
+FastAPI services expose OpenAPI documentation at `/docs` and ReDoc at `/redoc`. Health routes are available at `/api/health` for the services configured with the shared API router; the AI service also exposes `/api/health`.
+
+## API overview
+
+Commerce APIs are mounted under `/api`. The interactive API documentation for each running service is the source of truth for request schemas and response formats.
+
+| Service | Main routes |
+| --- | --- |
+| Orders | `GET/POST /api/orders`; `GET/PUT/DELETE /api/orders/{order_id}`; `POST /api/orders/{order_id}/status` |
+| Inventory | `GET/POST /api/inventory`; `GET/PUT/DELETE /api/inventory/{item_id}`; `POST /api/inventory/{item_id}/decrease` |
+| Customers | `GET/POST /api/customers`; `GET/PUT/DELETE /api/customers/{customer_id}`; `GET /api/customers/email/{email}` |
+| Authentication | `POST /api/auth/register`; `POST /api/auth/login` |
+| Payments | `GET/POST /api/payments`; `GET/PUT/DELETE /api/payments/{payment_id}`; `GET /api/payments/order/{order_id}` |
+| Notifications | `GET/POST /api/notifications`; `GET/PUT/DELETE /api/notifications/{notification_id}`; customer and unread-notification queries |
+| Shipping | `GET/POST /api/shipments`; `GET /api/shipments/{shipment_id}`; `PATCH /api/shipments/{shipment_id}/status`; order shipment queries |
+| AI assistant | `POST /api/ai/ask` with a JSON `question`; `GET /api/health` |
+
+## Data and migrations
+
+`init.sql` creates the databases `order_db`, `inventory_db`, `customer_db`, `payment_db`, `notification_db`, and `shipping_db`. Each API has its own Alembic migration configuration. The service Docker entrypoints wait for MySQL and apply migrations before starting the API.
+
+The local Compose stack persists MySQL, Kafka/ZooKeeper, and Grafana data in named volumes. The AI service persists its ChromaDB data under `ai-service/data/chroma`.
+
+## Development
+
+### Run a Python API directly
+
+From an individual service directory:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-## Project Structure
+The API also needs a reachable MySQL instance and the service's database settings (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD`). Use the service's `entrypoint.sh`/Docker setup when you need its migration startup behavior.
 
-```
-ecommerce-microservices/
-├── order-service/
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── database.py
-│   │   ├── models/
-│   │   ├── schemas/
-│   │   ├── routes/
-│   │   ├── controllers/
-│   │   └── services/
-│   ├── requirements.txt
-│   └── Dockerfile
-├── inventory-service/
-├── customer-service/
-├── payment-service/
-├── notification-service/
-├── frontend/
-├── docker-compose.yml
-├── init.sql
-└── README.md
-```
+### Run the frontend directly
 
-## Common Tasks
-
-### Add a New Customer
+From `frontend`:
 
 ```bash
-curl -X POST http://localhost:8002/api/customers \
-  -H "Content-Type: application/json" \
-  -d '{
-    "first_name": "John",
-    "last_name": "Doe",
-    "email": "john@example.com",
-    "phone": "555-1234",
-    "address": "123 Main St",
-    "city": "New York",
-    "state": "NY",
-    "postal_code": "10001",
-    "country": "USA"
-  }'
+npm ci
+npm start
 ```
 
-### Create an Order
+Set `REACT_APP_API_HOST` before starting the development server so the browser can reach the APIs. For APIs published on the local host, use `http://localhost`.
+
+### Update AI knowledge
+
+Policy and FAQ documents are stored as Markdown in `ai-service/knowledge/`. The AI service ingests these files on startup and watches for file changes while running in the development Compose configuration. ChromaDB data is persisted under `ai-service/data/chroma`.
+
+## Tests
+
+Python test suites are maintained per service. With each service's dependencies and test database configured, run the relevant suite from that service's directory:
 
 ```bash
-curl -X POST http://localhost:8000/api/orders \
-  -H "Content-Type: application/json" \
-  -d '{
-    "customer_id": 1,
-    "product_id": 1,
-    "quantity": 2,
-    "price": 49.99
-  }'
+pytest
 ```
 
-### Process a Payment
+The repository includes service tests under `customer-service/tests`, `inventory-service/tests`, `order-service/tests`, `payment-service/tests`, and `shipping-service/tests`. The frontend defines its test runner as `npm test` (`frontend` directory). `docker-compose.test.yml` defines a separate test stack; inspect its service setup and database state before using it alongside the development stack, since some container names and host ports overlap.
+
+## CI/CD and deployment
+
+The root `Jenkinsfile` defines a pipeline that builds Docker images, authenticates to Docker Hub using Jenkins credentials, pushes the order, inventory, customer, payment, notification, shipping, and frontend images, then connects to a configured EC2 host to pull and start the production Compose stack. The pipeline does not currently push the AI service image. Jenkins credentials and the remote host/repository must be configured in the Jenkins environment for that pipeline to run.
+
+The Compose files are layered:
+
+- **Development:** `docker-compose.yml` + `docker-compose.dev.yml`
+- **Production:** `docker-compose.yml` + `docker-compose.prod.yml`
+- **Jenkins service:** `docker-compose.jenkins.yml` (can be combined with the base file)
+- **Test stack:** `docker-compose.test.yml`
+
+Production deployment commands in the repository are:
 
 ```bash
-curl -X POST http://localhost:8003/api/payments \
-  -H "Content-Type: application/json" \
-  -d '{
-    "order_id": 1,
-    "customer_id": 1,
-    "amount": 99.98,
-    "payment_method": "credit_card"
-  }'
+docker compose -f docker-compose.yml -f docker-compose.prod.yml pull
+docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
 ```
 
-### Send a Notification
+These deployment files reflect the current project setup and require environment-specific hardening before use outside a controlled environment. See [Security notes](#security-notes).
+
+## Observability
+
+The base Compose file defines Promtail to collect Docker container logs and send them to Loki, with Grafana available for visualization. In development, Grafana is published at `http://localhost:3001` and Loki at `http://localhost:3100`. Check `docker-compose.yml` and `promtail-config.yml` for the current log pipeline configuration.
+
+For service-level logs:
 
 ```bash
-curl -X POST http://localhost:8004/api/notifications \
-  -H "Content-Type: application/json" \
-  -d '{
-    "customer_id": 1,
-    "subject": "Order Confirmation",
-    "message": "Your order has been confirmed",
-    "notification_type": "order_confirmation"
-  }'
+docker compose -f docker-compose.yml -f docker-compose.dev.yml logs -f order-service
 ```
+
+Replace `order-service` with the Compose service name of interest.
 
 ## Troubleshooting
 
-### Services not communicating
+- **Compose cannot find `.env.development`:** Create the file in the project root as shown in [Run locally with Docker Compose](#run-locally-with-docker-compose).
+- **Frontend calls the wrong host:** `REACT_APP_API_HOST` is embedded into the frontend build. Use `http://localhost` locally and rebuild after changing it.
+- **API cannot connect to MySQL:** Confirm MySQL is healthy, check the service logs and database environment, and allow time for initial database setup and migrations.
+- **AI assistant fails to answer:** Confirm `GEMINI_API_KEY` is available to the AI container and check `docker compose logs -f ai-service`. Initial model downloads can take time.
+- **Port is already allocated:** Stop the process using the host port or edit the corresponding host mapping in the Compose overlay.
+- **Containers are running but endpoints fail:** Check `docker compose ps`, inspect the relevant service logs, and try its `/docs` and health endpoint.
+- **Need a clean local database:** `docker compose ... down -v` removes named volumes and all persisted local data; use this only when a reset is intended.
 
-- Ensure all services are running: `docker-compose ps`
-- Check service logs: `docker-compose logs [service-name]`
-- Verify MySQL is running: `docker-compose logs mysql`
+## Security notes
 
-### Database connection errors
+- The checked-in Compose configuration contains development-oriented database defaults, and the base frontend build includes a fixed API host. Treat these as local/demo configuration, not production settings.
+- Provide strong, unique database and JWT secrets through deployment secrets or a protected environment file. Do not commit credentials, private keys, or `.env` files.
+- Restrict API, database, Kafka, Kafka UI, Grafana, and Loki ports at the host/network boundary. Publish only what clients need.
+- Use TLS, controlled CORS origins, authenticated/authorized application access, monitored dependencies, backups, and secret rotation before exposing the system publicly.
+- The AI service sends user questions to the configured external Gemini API. Consider data handling and provider terms before sending real customer information.
+- `docker compose down -v` permanently deletes persisted data.
 
-- Reset databases: `docker-compose down -v && docker-compose up -d`
-- Check MySQL credentials in each service's `database.py`
+## Repository layout
 
-### Port conflicts
-
-- Ensure ports 8000-8004 and 3000 are available
-- Modify ports in `docker-compose.yml` and service code if needed
-
-## Contributing
-
-When adding new features:
-
-1. Update the appropriate service
-2. Add database migrations if needed
-3. Update service_client.py in other services if inter-service communication is needed
-4. Test with `docker-compose up -d --build`
-
-## License
-
-This project is provided as-is for educational purposes.
-#   w e b h o o k   t e s t  
- 
+```text
+ecommerce-microservices/
+├── ai-service/                 # RAG API, evaluation code, and knowledge Markdown
+├── common_logging/             # Shared Python logging configuration
+├── customer-service/           # Customer profiles and authentication API
+├── deploy/                     # Service deployment artifacts
+├── docs/                       # Project documentation
+├── frontend/                   # React application
+├── infrastructure/             # Infrastructure-related configuration
+├── inventory-service/          # Inventory API
+├── jenkins/                    # Jenkins container image
+├── nginx/                      # Nginx configuration
+├── notification-service/       # Notifications API
+├── order-service/              # Orders API
+├── payment-service/            # Payments API
+├── shipping-service/           # Shipping API
+├── docker-compose*.yml         # Base and environment-specific stacks
+├── init.sql                    # MySQL database initialization
+├── Jenkinsfile                 # Build, publish, and deployment pipeline
+└── README.md
+```

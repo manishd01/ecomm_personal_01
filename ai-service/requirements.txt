@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+python-dotenv
+
+langchain
+langchain-core
+langchain-chroma
+langchain-text-splitters
+langchain-google-genai
+langchain-huggingface
+
+chromadb
+
+sentence-transformers
+rank-bm25
+pydantic
