@@ -11,13 +11,14 @@ from sqlalchemy.orm import Session
 
 from app.auth.security import SECRET_KEY, ALGORITHM
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
 
 
 def get_current_customer(
     token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)
 ):
     try:
+        print("entered in get_current_customer try blcok: , token----:", token)
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
 
         customer_id = payload.get("sub")

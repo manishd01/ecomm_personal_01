@@ -1,9 +1,8 @@
 import React, { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import { authAPI } from "../../services/api";
+import { useAuth } from "../../context/AuthContext";
 
-function Login() {
-  const navigate = useNavigate();
+function Login({ onClose, onRegister }) {
+  const { login } = useAuth();
 
   const [formData, setFormData] = useState({
     email: "",
@@ -28,24 +27,45 @@ function Login() {
     setError("");
     setLoading(true);
 
-    const response = await authAPI.login(formData);
+    try {
+      const response = await login(formData);
 
-    setLoading(false);
+      if (!response.success) {
+        setError(response.error);
+        return;
+      }
 
-    if (!response.success) {
-      setError(response.error);
-      return;
+      // Login successful.
+      // Close modal and reveal home page.
+      // Login successful.
+      // AuthContext has already stored the token
+      // and loaded the logged-in user.
+
+      onClose();
+    } catch (error) {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
     }
-
-    localStorage.setItem("access_token", response.data.access_token);
-
-    navigate("/");
   };
 
   return (
-    <div className="auth-container">
-      <div className="auth-card">
-        <h2>Login</h2>
+    <div className="auth-overlay" onMouseDown={onClose}>
+      <div
+        className="auth-modal"
+        onMouseDown={(event) => event.stopPropagation()}
+      >
+        <button className="modal-close" onClick={onClose}>
+          ×
+        </button>
+
+        <div className="auth-header">
+          <div className="auth-icon">🔐</div>
+
+          <h2>Welcome Back</h2>
+
+          <p>Login to continue shopping and manage your orders.</p>
+        </div>
 
         {error && <div className="auth-error">{error}</div>}
 
@@ -56,6 +76,7 @@ function Login() {
             <input
               type="email"
               name="email"
+              placeholder="Enter your email"
               value={formData.email}
               onChange={handleChange}
               required
@@ -68,20 +89,22 @@ function Login() {
             <input
               type="password"
               name="password"
+              placeholder="Enter your password"
               value={formData.password}
               onChange={handleChange}
               required
             />
           </div>
 
-          <button type="submit" disabled={loading}>
+          <button type="submit" className="auth-submit" disabled={loading}>
             {loading ? "Logging in..." : "Login"}
           </button>
         </form>
 
-        <p>
-          Don't have an account? <Link to="/register">Sign Up</Link>
-        </p>
+        <div className="auth-switch">
+          Don't have an account?
+          <button onClick={onRegister}>Create account</button>
+        </div>
       </div>
     </div>
   );

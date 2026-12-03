@@ -15,6 +15,17 @@ from app.controllers.customer_controller import (
 router = APIRouter()
 
 
+@router.get("/customers/me")
+def get_my_profile(
+    current_customer=Depends(get_current_customer), db: Session = Depends(get_db)
+):
+
+    print("entered in get_my_profile dun")
+    customer_id = current_customer["customer_id"]
+
+    return get_customer(customer_id, db)
+
+
 @router.get("/customers", response_model=list[CustomerResponse])
 def read_all_customers(
     skip: int = Query(0, ge=0),
@@ -49,15 +60,6 @@ def modify_customer(
 @router.delete("/customers/{customer_id}")
 def remove_customer(customer_id: int, db: Session = Depends(get_db)):
     return delete_customer(customer_id, db)
-
-
-@router.get("/customers/me")
-def get_my_profile(
-    current_customer=Depends(get_current_customer), db: Session = Depends(get_db)
-):
-    customer_id = current_customer["customer_id"]
-
-    return get_customer(customer_id, db)
 
 
 @router.get("/health")

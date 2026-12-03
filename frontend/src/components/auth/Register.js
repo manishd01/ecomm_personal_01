@@ -1,16 +1,15 @@
 import React, { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
 import { authAPI } from "../../services/api";
 
-function Register() {
-  const navigate = useNavigate();
-
+function Register({ onClose, onLogin }) {
   const [formData, setFormData] = useState({
     first_name: "",
     last_name: "",
     email: "",
     password: "",
-    confirm_password: "",
+    confirmPassword: "",
+
+    // Optional fields
     phone: "",
     address: "",
     city: "",
@@ -20,6 +19,7 @@ function Register() {
   });
 
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleChange = (event) => {
@@ -35,171 +35,302 @@ function Register() {
     event.preventDefault();
 
     setError("");
+    setSuccess("");
 
-    if (formData.password !== formData.confirm_password) {
+    if (formData.password !== formData.confirmPassword) {
       setError("Passwords do not match.");
       return;
     }
 
     setLoading(true);
 
-    const { confirm_password, ...registerData } = formData;
+    try {
+      const response = await authAPI.register({
+        first_name: formData.first_name,
+        last_name: formData.last_name,
+        email: formData.email,
+        password: formData.password,
 
-    const response = await authAPI.register(registerData);
+        phone: formData.phone || null,
+        address: formData.address || null,
+        city: formData.city || null,
+        state: formData.state || null,
+        postal_code: formData.postal_code || null,
+        country: formData.country || null,
+      });
 
-    setLoading(false);
+      if (!response.success) {
+        setError(response.error);
+        return;
+      }
 
-    if (!response.success) {
-      setError(response.error);
-      return;
+      setSuccess("Account created successfully. Please login.");
+
+      setTimeout(() => {
+        onLogin();
+      }, 1000);
+    } catch (error) {
+      setError("Registration failed. Please try again.");
+    } finally {
+      setLoading(false);
     }
-
-    alert("Registration successful. Please login.");
-
-    navigate("/login");
   };
 
   return (
-    <div className="auth-container">
-      <div className="auth-card">
-        <h2>Create Account</h2>
+    <div className="auth-overlay" onMouseDown={onClose}>
+      <div
+        className="auth-modal register-modal"
+        onMouseDown={(event) => event.stopPropagation()}
+      >
+        {/* =========================
+            MODAL HEADER
+        ========================= */}
 
-        {error && <div className="auth-error">{error}</div>}
+        <div className="auth-modal-header">
+          <div className="auth-header">
+            <div className="auth-icon">🛒</div>
 
-        <form onSubmit={handleSubmit}>
-          <div className="form-row">
-            <div className="form-group">
-              <label>First Name</label>
-              <input
-                type="text"
-                name="first_name"
-                value={formData.first_name}
-                onChange={handleChange}
-                required
-              />
-            </div>
+            <h2>Create Account</h2>
 
-            <div className="form-group">
-              <label>Last Name</label>
-              <input
-                type="text"
-                name="last_name"
-                value={formData.last_name}
-                onChange={handleChange}
-                required
-              />
-            </div>
+            <p>Create your account and start shopping.</p>
           </div>
 
-          <div className="form-group">
-            <label>Email</label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="form-row">
-            <div className="form-group">
-              <label>Password</label>
-              <input
-                type="password"
-                name="password"
-                value={formData.password}
-                onChange={handleChange}
-                minLength={8}
-                required
-              />
-            </div>
-
-            <div className="form-group">
-              <label>Confirm Password</label>
-              <input
-                type="password"
-                name="confirm_password"
-                value={formData.confirm_password}
-                onChange={handleChange}
-                minLength={8}
-                required
-              />
-            </div>
-          </div>
-
-          <div className="form-group">
-            <label>Phone</label>
-            <input
-              type="text"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-            />
-          </div>
-
-          <div className="form-group">
-            <label>Address</label>
-            <input
-              type="text"
-              name="address"
-              value={formData.address}
-              onChange={handleChange}
-            />
-          </div>
-
-          <div className="form-row">
-            <div className="form-group">
-              <label>City</label>
-              <input
-                type="text"
-                name="city"
-                value={formData.city}
-                onChange={handleChange}
-              />
-            </div>
-
-            <div className="form-group">
-              <label>State</label>
-              <input
-                type="text"
-                name="state"
-                value={formData.state}
-                onChange={handleChange}
-              />
-            </div>
-          </div>
-
-          <div className="form-row">
-            <div className="form-group">
-              <label>Postal Code</label>
-              <input
-                type="text"
-                name="postal_code"
-                value={formData.postal_code}
-                onChange={handleChange}
-              />
-            </div>
-
-            <div className="form-group">
-              <label>Country</label>
-              <input
-                type="text"
-                name="country"
-                value={formData.country}
-                onChange={handleChange}
-              />
-            </div>
-          </div>
-
-          <button type="submit" disabled={loading}>
-            {loading ? "Creating Account..." : "Create Account"}
+          <button type="button" className="modal-close" onClick={onClose}>
+            ×
           </button>
-        </form>
+        </div>
 
-        <p>
-          Already have an account? <Link to="/login">Login</Link>
-        </p>
+        {/* =========================
+            SCROLLABLE CONTENT
+        ========================= */}
+
+        <div className="register-scroll-area">
+          {error && <div className="auth-error">{error}</div>}
+
+          {success && <div className="auth-success">{success}</div>}
+
+          <form onSubmit={handleSubmit}>
+            {/* =========================
+                REQUIRED DETAILS
+            ========================= */}
+
+            <div className="form-section">
+              <div className="section-heading">Account Details</div>
+
+              <div className="form-row">
+                <div className="form-group">
+                  <label>
+                    First Name <span className="required">*</span>
+                  </label>
+
+                  <input
+                    type="text"
+                    name="first_name"
+                    placeholder="First name"
+                    value={formData.first_name}
+                    onChange={handleChange}
+                    required
+                    maxLength={100}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label>
+                    Last Name <span className="required">*</span>
+                  </label>
+
+                  <input
+                    type="text"
+                    name="last_name"
+                    placeholder="Last name"
+                    value={formData.last_name}
+                    onChange={handleChange}
+                    required
+                    maxLength={100}
+                  />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label>
+                  Email <span className="required">*</span>
+                </label>
+
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Enter your email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+
+              <div className="form-row">
+                <div className="form-group">
+                  <label>
+                    Password <span className="required">*</span>
+                  </label>
+
+                  <input
+                    type="password"
+                    name="password"
+                    placeholder="Create password"
+                    value={formData.password}
+                    onChange={handleChange}
+                    required
+                    minLength={8}
+                    maxLength={128}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label>
+                    Confirm Password <span className="required">*</span>
+                  </label>
+
+                  <input
+                    type="password"
+                    name="confirmPassword"
+                    placeholder="Confirm password"
+                    value={formData.confirmPassword}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* =========================
+                OPTIONAL DETAILS
+            ========================= */}
+
+            <div className="form-section optional-section">
+              <div className="optional-title">
+                <div>
+                  <div className="section-heading">Additional Details</div>
+
+                  <p>
+                    You can add these details now or later from your profile.
+                  </p>
+                </div>
+
+                <span>Optional</span>
+              </div>
+
+              {/* Phone */}
+
+              <div className="form-group">
+                <label>Phone</label>
+
+                <input
+                  type="tel"
+                  name="phone"
+                  placeholder="Enter phone number"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  maxLength={20}
+                />
+              </div>
+
+              {/* Address */}
+
+              <div className="form-group">
+                <label>Address</label>
+
+                <input
+                  type="text"
+                  name="address"
+                  placeholder="Enter your address"
+                  value={formData.address}
+                  onChange={handleChange}
+                  maxLength={255}
+                />
+              </div>
+
+              {/* City + State */}
+
+              <div className="form-row">
+                <div className="form-group">
+                  <label>City</label>
+
+                  <input
+                    type="text"
+                    name="city"
+                    placeholder="City"
+                    value={formData.city}
+                    onChange={handleChange}
+                    maxLength={100}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label>State</label>
+
+                  <input
+                    type="text"
+                    name="state"
+                    placeholder="State"
+                    value={formData.state}
+                    onChange={handleChange}
+                    maxLength={100}
+                  />
+                </div>
+              </div>
+
+              {/* Postal Code + Country */}
+
+              <div className="form-row">
+                <div className="form-group">
+                  <label>Postal Code</label>
+
+                  <input
+                    type="text"
+                    name="postal_code"
+                    placeholder="Postal code"
+                    value={formData.postal_code}
+                    onChange={handleChange}
+                    maxLength={20}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label>Country</label>
+
+                  <input
+                    type="text"
+                    name="country"
+                    placeholder="Country"
+                    value={formData.country}
+                    onChange={handleChange}
+                    maxLength={100}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* =========================
+                SUBMIT
+            ========================= */}
+
+            <button type="submit" className="auth-submit" disabled={loading}>
+              {loading ? "Creating Account..." : "Create Account"}
+            </button>
+          </form>
+        </div>
+
+        {/* =========================
+            MODAL FOOTER
+        ========================= */}
+
+        <div className="auth-modal-footer">
+          <div className="auth-switch">
+            Already have an account?
+            <button type="button" onClick={onLogin}>
+              Login
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );
